@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0e1116;
+  --surface: #161b24;
+  --foreground: #f4efe6;
+  --heritage-gold: #d4a359;
+  --future-cyan: #38bdf8;
+  --living-emerald: #34d399;
+  --lumi-dock: 7.75rem;
+  --font-geist-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-editorial-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-editorial-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 85% 50% at 10% -10%, rgba(212, 163, 89, 0.14), transparent 58%),
+    radial-gradient(ellipse 75% 48% at 104% 0%, rgba(56, 189, 248, 0.13), transparent 54%),
+    radial-gradient(ellipse 60% 42% at 50% 112%, rgba(52, 211, 153, 0.09), transparent 60%),
+    radial-gradient(ellipse 45% 32% at 72% 45%, rgba(22, 27, 36, 0.35), transparent 70%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-editorial-serif);
+}
+
+.glass-panel {
+  background: linear-gradient(165deg, rgba(22, 27, 36, 0.92), rgba(14, 17, 22, 0.94));
+  border: 1px solid rgba(212, 163, 89, 0.24);
+  box-shadow:
+    0 28px 70px -34px rgba(56, 189, 248, 0.28),
+    0 12px 32px -22px rgba(212, 163, 89, 0.22),
+    inset 0 1px 0 rgba(212, 163, 89, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.glass-panel-quiet {
+  background: linear-gradient(180deg, rgba(22, 27, 36, 0.78), rgba(14, 17, 22, 0.82));
+  border: 1px solid rgba(212, 163, 89, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 239, 230, 0.05),
+    0 10px 24px -18px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+}
+
+.heritage-plaque {
+  background: linear-gradient(155deg, rgba(28, 33, 44, 0.88), rgba(17, 21, 28, 0.94));
+  border: 1px solid rgba(212, 163, 89, 0.32);
+  box-shadow:
+    inset 0 0 0 1px rgba(56, 189, 248, 0.08),
+    inset 0 1px 0 rgba(212, 163, 89, 0.2),
+    0 18px 40px -26px rgba(212, 163, 89, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduce-motion {
+  scroll-behavior: auto;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Preserve connected Arabic glyphs regardless of Tailwind letter-spacing utilities */
+[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+#salles article {
+  border-radius: 3px;
+  border-inline-start: 3px solid #D4A359;
+  background: linear-gradient(125deg, #21232a, #161B24 45%);
+}
+
+#salles article h3 {
+  text-wrap: balance;
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* The collapsed dock is physically anchored on the right in every language. */
+.expression-grid {
+  padding-right: max(0px, calc(5.75rem - (100vw - min(100vw, 72rem)) / 2));
+}
+
+#lumi-widget[data-compact] .dock-caption {
+  display: none;
+}
+
+.expression-card {
+  scroll-margin-block: 8rem 6rem;
+}
+
+@media (max-width: 30rem) {
+  .expression-card {
+    flex-direction: column;
+  }
+}
+
+.museum-selector {
+  border-color: rgb(212 163 89 / 40%);
+  background: linear-gradient(135deg, rgb(212 163 89 / 8%), transparent 48%), rgb(22 27 36 / 90%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 5%);
+}
+
+.museum-selector[aria-pressed="true"] {
+  border-color: #d4a359;
+  box-shadow: inset 0 -2px #d4a359, 0 6px 22px rgb(212 163 89 / 10%);
+}
+
+.museum-selector:hover,
+#salles article:hover {
+  border-color: #d4a359;
+  box-shadow: 0 6px 24px rgb(56 189 248 / 9%), inset 0 1px rgb(212 163 89 / 30%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #salles :is(button, article) {
+    transition: none;
+  }
+}
+
+:is(button, a[href], summary, input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid #38BDF8 !important;
+  outline-offset: 3px;
+}
